@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Mummy Mini Closet | Women's Fashion</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #fff8fa;
+      color: #2d2025;
+    }
+
+    /* HEADER */
+    header {
+      background: #ffffff;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      color: #c43b6b;
+    }
+
+    .logo span {
+      color: #333;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #c43b6b;
+    }
+
+    .cart {
+      background: #c43b6b;
+      color: white !important;
+      padding: 10px 16px;
+      border-radius: 25px;
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      padding: 70px 7%;
+      background:
+        linear-gradient(90deg, rgba(255, 235, 241, 0.98), rgba(255, 235, 241, 0.65)),
+        url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=80")
+        center/cover;
+    }
+
+    .hero-content {
+      max-width: 600px;
+    }
+
+    .hero-content p:first-child {
+      color: #c43b6b;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #c43b6b;
+    }
+
+    .hero p {
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+      color: #5c4b51;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background: #c43b6b;
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #9e2b54;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #c43b6b;
+      border: 2px solid #c43b6b;
+      margin-left: 10px;
+    }
+
+    .btn-outline:hover {
+      background: #c43b6b;
+      color: white;
+    }
+
+    /* SECTION */
+    .section {
+      padding: 80px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title small {
+      color: #c43b6b;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      margin-top: 8px;
+    }
+
+    /* CATEGORIES */
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .category {
+      height: 250px;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .category img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+
+    .category:hover img {
+      transform: scale(1.08);
+    }
+
+    .category-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 25px 20px;
+      color: white;
+      background: linear-gradient(transparent, rgba(0,0,0,.75));
+    }
+
+    .category-info h3 {
+      font-size: 22px;
+    }
+
+    /* PRODUCTS */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    .product {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+      transition: 0.3s;
+    }
+
+    .product:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+
+    .product-image {
+      height: 330px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+
+    .product:hover .product-image img {
+      transform: scale(1.05);
+    }
+
+    .sale {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #c43b6b;
+      color: white;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-info h3 {
+      margin-bottom: 8px;
+    }
+
+    .rating {
+      color: #f4a623;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: bold;
+      color: #c43b6b;
+      margin-bottom: 15px;
+    }
+
+    .old-price {
+      font-size: 14px;
+      color: #999;
+      text-decoration: line-through;
+      margin-left: 7px;
+    }
+
+    .add-cart {
+      width: 100%;
+      border: none;
+      background: #2d2025;
+      color: white;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .add-cart:hover {
+      background: #c43b6b;
+    }
+
+    /* PROMO */
+    .promo {
+      margin: 20px 7%;
+      padding: 65px 8%;
+      border-radius: 25px;
+      background:
+        linear-gradient(90deg, rgba(54, 18, 32, .92), rgba(54, 18, 32, .5)),
+        url("https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1600&q=80")
+        center/cover;
+      color: white;
+    }
+
+    .promo h2 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .promo p {
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    /* ABOUT */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      border-radius: 25px;
+    }
+
+    .about-text h2 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    .about-text h2 span {
+      color: #c43b6b;
+    }
+
+    .about-text p {
+      color: #66565c;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .feature {
+      background: #fff;
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 3px 15px rgba(0,0,0,.06);
+    }
+
+    .feature strong {
+      color: #c43b6b;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    /* NEWSLETTER */
+    .newsletter {
+      text-align: center;
+      background: #fde5ed;
+      padding: 70px 20px;
+    }
+
+    .newsletter h2 {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .newsletter p {
+      margin-bottom: 25px;
+      color: #66565c;
+    }
+
+    .subscribe {
+      display: flex;
+      max-width: 550px;
+      margin: auto;
+      background: white;
+      border-radius: 40px;
+      padding: 6px;
+    }
+
+    .subscribe input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 15px 20px;
+      border-radius: 30px;
+      font-size: 15px;
+    }
+
+    .subscribe button {
+      border: none;
+      background: #c43b6b;
+      color: white;
+      padding: 0 25px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #24191e;
+      color: white;
+      padding: 60px 7% 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    footer h3 {
+      margin-bottom: 18px;
+      color: #ffadc6;
+    }
+
+    footer p {
+      color: #c9b9bf;
+      line-height: 1.7;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer li {
+      margin-bottom: 10px;
+    }
+
+    footer a {
+      color: #c9b9bf;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #ffadc6;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 25px;
+      border-top: 1px solid #44343b;
+      color: #aa999f;
+    }
+
+    /* CART MESSAGE */
+    .cart-message {
+      position: fixed;
+      right: 25px;
+      bottom: 25px;
+      background: #2d2025;
+      color: white;
+      padding: 15px 22px;
+      border-radius: 10px;
+      display: none;
+      z-index: 2000;
+    }
+
+    /* MOBILE */
+    @media (max-width: 900px) {
+      nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .categories,
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 15px 5%;
+      }
+
+      .hero {
+        min-height: 580px;
+        padding: 50px 5%;
+      }
+
+      .hero h1 {
+        font-size: 45px;
+      }
+
+      .section {
+        padding: 60px 5%;
+      }
+
+      .categories,
+      .products {
+        grid-template-columns: 1fr;
+      }
+
+      .category {
+        height: 300px;
+      }
+
+      .product-image {
+        height: 400px;
+      }
+
+      .promo {
+        margin: 10px 5%;
+        padding: 50px 25px;
+      }
+
+      .promo h2 {
+        font-size: 32px;
+      }
+
+      .about-image img {
+        height: 350px;
+      }
+
+      .about-text h2 {
+        font-size: 34px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .subscribe {
+        flex-direction: column;
+        background: transparent;
+        gap: 10px;
+      }
+
+      .subscribe input {
+        padding: 16px;
+      }
+
+      .subscribe button {
+        height: 50px;
+      }
+
+      .btn-outline {
+        margin-left: 0;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      Mummy <span>Mini Closet</span>
+    </div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#" class="cart">🛍 Cart <span id="cartCount">0</span></a>
+    </nav>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p>Welcome to Mummy Mini Closet</p>
+
+      <h1>
+        Style That Makes
+        <span>You Shine.</span>
+      </h1>
+
+      <p>
+        Discover beautiful women's fashion, elegant outfits and everyday
+        essentials designed to make you feel confident and comfortable.
+      </p>
+
+      <a href="#shop" class="btn">Shop Collection</a>
+      <a href="#categories" class="btn btn-outline">Explore</a>
+    </div>
+  </section>
+
+
+  <!-- CATEGORIES -->
+  <section class="section" id="categories">
+
+    <div class="section-title">
+      <small>Shop By Category</small>
+      <h2>Find Your Style</h2>
+    </div>
+
+    <div class="categories">
+
+      <div class="category">
+        <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80">
+        <div class="category-info">
+          <h3>Dresses</h3>
+        </div>
+      </div>
+
+      <div class="category">
+        <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=800&q=80">
+        <div class="category-info">
+          <h3>Tops & Kurtis</h3>
+        </div>
+      </div>
+
+      <div class="category">
+        <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80">
+        <div class="category-info">
+          <h3>Bottom Wear</h3>
+        </div>
+      </div>
+
+      <div class="category">
+        <img src="https://images.unsplash.com/photo-1496217590455-aa63a8350eea?auto=format&fit=crop&w=800&q=80">
+        <div class="category-info">
+          <h3>Accessories</h3>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- PRODUCTS -->
+  <section class="section" id="shop">
+
+    <div class="section-title">
+      <small>Our Collection</small>
+      <h2>New Arrivals</h2>
+    </div>
+
+    <div class="products">
+
+      <!-- Product 1 -->
+      <div class="product">
+        <div class="product-image">
+          <span class="sale">NEW</span>
+          <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80">
+        </div>
+
+        <div class="product-info">
+          <h3>Floral Summer Dress</h3>
+          <div class="rating">★★★★★</div>
+          <div class="price">
+            ₹1,499
+            <span class="old-price">₹1,999</span>
+          </div>
+          <button class="add-cart" onclick="addToCart()">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+
+      <!-- Product 2 -->
+      <div class="product">
+        <div class="product-image">
+          <span class="sale">20% OFF</span>
+          <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=800&q=80">
+        </div>
+
+        <div class="product-info">
+          <h3>Elegant Pink Top</h3>
+          <div class="rating">★★★★★</div>
+          <div class="price">
+            ₹899
+            <span class="old-price">₹1,199</span>
+          </div>
+          <button class="add-cart" onclick="addToCart()">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+
+      <!-- Product 3 -->
+      <div class="product">
+        <div class="product-image">
+          <span class="sale">NEW</span>
+          <img src="https://images.unsplash.com/photo-1564257577054-0c3c7a1e6c9d?auto=format&fit=crop&w=800&q=80">
+        </div>
+
+        <div class="product-info">
+          <h3>Classic White Outfit</h3>
+          <div class="rating">★★★★☆</div>
+          <div class="price">
+            ₹1,299
+            <span class="old-price">₹1,699</span>
+          </div>
+          <button class="add-cart" onclick="addToCart()">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+
+      <!-- Product 4 -->
+      <div class="product">
+        <div class="product-image">
+          <span class="sale">SALE</span>
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80">
+        </div>
+
+        <div class="product-info">
+          <h3>Trendy Casual Wear</h3>
+          <div class="rating">★★★★★</div>
+          <div class="price">
+            ₹1,099
+            <span class="old-price">₹1,499</span>
+          </div>
+          <button class="add-cart" onclick="addToCart()">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- PROMO -->
+  <section class="promo">
+
+    <h2>Flat 30% Off</h2>
+
+    <p>
+      Refresh your wardrobe with our latest women's collection.
+      Limited-time offer.
+    </p>
+
+    <a href="#shop" class="btn">Shop Sale</a>
+
+  </section>
+
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+
+    <div class="about">
+
+      <div class="about-image">
+        <img
+          src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=80"
+          alt="Women's fashion">
+      </div>
+
+      <div class="about-text">
+
+        <h2>
+          About <span>Mummy Mini Closet</span>
+        </h2>
+
+        <p>
+          Mummy Mini Closet is a women's fashion destination created
+          for women who love effortless style, comfort and confidence.
+        </p>
+
+        <p>
+          From everyday outfits to special occasions, we bring together
+          fashionable pieces that fit beautifully into your wardrobe.
+        </p>
+
+        <div class="features">
+
+          <div class="feature">
+            <strong>✨ Quality</strong>
+            Carefully selected products.
+          </div>
+
+          <div class="feature">
+            <strong>💖 Stylish</strong>
+            Fashion for every occasion.
+          </div>
+
+          <div class="feature">
+            <strong>🚚 Fast Delivery</strong>
+            Quick & reliable shipping.
+          </div>
+
+          <div class="feature">
+            <strong>🔒 Secure</strong>
+            Safe shopping experience.
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+
+    <h2>Join Our Fashion Family</h2>
+
+    <p>
+      Subscribe and get updates about new arrivals and special offers.
+    </p>
+
+    <form class="subscribe" onsubmit="subscribeUser(event)">
+      <input
+        type="email"
+        placeholder="Enter your email address"
+        required
+      >
+
+      <button type="submit">
+        Subscribe
+      </button>
+    </form>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer id="contact">
+
+    <div class="footer-grid">
+
+      <div>
+        <h3>Mummy Mini Closet</h3>
+
+        <p>
+          Your destination for beautiful women's fashion,
+          everyday essentials and stylish outfits.
+        </p>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Categories</h3>
+
+        <ul>
+          <li><a href="#shop">Dresses</a></li>
+          <li><a href="#shop">Tops</a></li>
+          <li><a href="#shop">Kurtis</a></li>
+          <li><a href="#shop">Accessories</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Contact</h3>
+
+        <p>📞 +91 98765 43210</p>
+        <p>📧 hello@mummyminicloset.com</p>
+        <p>📍 New Delhi, India</p>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © 2026 Mummy Mini Closet. All Rights Reserved.
+    </div>
+
+  </footer>
+
+
+  <div class="cart-message" id="cartMessage">
+    Added to cart 🛍️
+  </div>
+
+
+  <script>
+
+    let cartCount = 0;
+
+    // Mobile navigation
+    function toggleMenu() {
+      document.getElementById("navbar").classList.toggle("active");
+    }
+
+    // Add to cart
+    function addToCart() {
+
+      cartCount++;
+
+      document.getElementById("cartCount").textContent = cartCount;
+
+      const message = document.getElementById("cartMessage");
+
+      message.style.display = "block";
+
+      setTimeout(() => {
+        message.style.display = "none";
+      }, 2000);
+    }
+
+    // Newsletter
+    function subscribeUser(event) {
+
+      event.preventDefault();
+
+      alert("Thank you for subscribing to Mummy Mini Closet! 💖");
+
+      event.target.reset();
+    }
+
+    // Close mobile menu after clicking a link
+    document.querySelectorAll("nav a").forEach(link => {
+
+      link.addEventListener("click", () => {
+        document.getElementById("navbar").classList.remove("active");
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
